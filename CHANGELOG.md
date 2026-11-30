@@ -2,6 +2,10 @@
 
 All notable changes to `asignua/filament-xlsx-import` are documented here.
 
+## v1.1.2 - 2026-11-30
+
+- UUID / ULID keys: verified end to end. The test suite now also runs with a UUID user model (`FILAMENT_XLSX_IMPORT_TEST_USER_KEY=uuid`, an extra CI job); no code change was needed and existing installs need nothing. See "UUID / ULID keys" in the README.
+
 ## v1.1.1 - 2026-11-21
 
 - Catalogue cover (`art/cover.jpg`): the screenshot is cropped to the whole import modal (all four stat cards, tables to the right edge, no grey strip). No code changes.

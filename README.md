@@ -394,12 +394,22 @@ rolling back a finished import batch through [activity-log-plus](https://github.
 a live progress bar (progress is stored next to the file; the user sees the final notification). The dry run is capped at `dry_run.max_rows`.
 Uploaded files go through the local-driver disk of `storage.disk`.
 
+## UUID / ULID keys
+
+The importing user is kept as a string: the preset owner (`user_id` = `string(64)`), the owner of a run and of its failed-rows report, and the user a queued import runs as and notifies. Users with `HasUuids`, `HasUlids` or any other string key work exactly like integer ones, and so do imported models with UUID / ULID keys (upsert by key included). Nothing to configure and no migration.
+
 ## Testing
 
 ```bash
 composer test
 composer analyse
 vendor/bin/pint --test
+```
+
+The suite also runs with UUID user keys (the CI does both):
+
+```bash
+FILAMENT_XLSX_IMPORT_TEST_USER_KEY=uuid vendor/bin/phpunit
 ```
 
 ## Changelog
